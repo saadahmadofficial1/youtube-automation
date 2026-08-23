@@ -1,0 +1,17 @@
+{
+  "languages": ["es", "fr", "de"],
+  "timezone": "Asia/Dubai",
+  "content_niche": "pending_approval",
+  "youtube": {
+    "channel": {
+      "url": "https://youtube.com/@changetheperspeciveoflife2297",
+      "handle": "@changetheperspeciveoflife2297",
+      "verification": "user-confirmed-unverified"
+    },
+    "dry_run": true,
+    "privacy_status": "private"
+  },
+  "cadence": {"master_topics_per_day": 1, "localized_long_per_master": 3, "shorts_total": 6},
+  "policy_limits": {"max_master_topics_per_day": 1, "max_shorts_per_master": 6, "human_review_required": true},
+  "providers": {"footage": ["archive.org", "wikimedia", "nasa", "pexels-free-key"], "tts": "piper", "captions": "word-timed", "render": ["project-masterpiece-remotion", "openmontage-hyperframes", "ffmpeg"]}
+}

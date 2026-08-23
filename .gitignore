@@ -1,0 +1,7 @@
+jobs/
+renders/
+vendor/OpenMontage/
+.env
+client_secret*.json
+token*.json
+__pycache__/
