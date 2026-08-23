@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.pipeline import Pipeline, QualityError, load_config
+from src.pipeline import Pipeline, QualityError, load_config, validate_short
 
 
 class PipelineTests(unittest.TestCase):
@@ -27,7 +27,58 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual("@changetheperspeciveoflife2297", channel["handle"])
         self.assertEqual("user-confirmed-unverified", channel["verification"])
         self.assertNotIn("channel_id", channel)
-        self.assertEqual("pending_approval", self.config["content_niche"])
+        self.assertEqual("motivational_accurate_country_history", self.config["content_niche"])
+
+    def test_approved_niche_and_provisional_paris_schedule(self):
+        self.assertEqual("approved", self.config["editorial"]["approval_status"])
+        self.assertEqual(["Spain", "France", "Germany"], self.config["editorial"]["countries"])
+        schedule = self.config["schedule"]
+        self.assertEqual("Europe/Paris", schedule["timezone"])
+        self.assertEqual("19:00", schedule["long_video_time"])
+        self.assertEqual("12:30", schedule["short_time"])
+        self.assertTrue(schedule["provisional_until_audience_analytics"])
+        self.assertEqual("fr", schedule["language_rotation"]["monday"])
+        self.assertEqual("best_performing_theme", schedule["language_rotation"]["sunday"])
+
+    def test_multilanguage_audio_is_pending_with_rotation_fallback(self):
+        strategy = self.config["youtube"]["publication_strategy"]
+        self.assertEqual("pending_manual_studio_verification", strategy["multi_language_audio"])
+        self.assertEqual("language_rotation", strategy["fallback"])
+        self.assertFalse(strategy["publish_enabled"])
+
+    def test_job_records_editorial_and_schedule_controls(self):
+        job = Pipeline(self.root, self.config).create_job("How Roman roads shaped Europe")
+        self.assertEqual("Europe/Paris", job["schedule"]["timezone"])
+        self.assertEqual("policy-approved-distinct-only", job["publication"]["rule"])
+        self.assertTrue(job["publication"]["variants_to_backlog"])
+
+    def test_master_and_caption_contracts_are_configured(self):
+        self.assertEqual([60, 120], self.config["master_video"]["duration_seconds"])
+        self.assertEqual(2, self.config["master_video"]["subtitles"]["max_lines"])
+        captions = self.config["shorts"]["captions"]
+        self.assertEqual(1, captions["max_lines"])
+        self.assertEqual([3, 5], captions["words_per_event"])
+        self.assertEqual(120, captions["safe_sides_px"])
+        self.assertEqual(300, captions["safe_bottom_px"])
+        self.assertEqual(0.75, captions["max_width_ratio"])
+
+    def test_short_qa_rejects_overflow_unsafe_and_mid_sentence_cut(self):
+        bad = {
+            "source": {"start_ms": 100, "end_ms": 900, "sentence_boundary_start": False, "sentence_boundary_end": True},
+            "captions": [{"text": "too many words in this caption event", "start_ms": 100, "end_ms": 900, "lines": 2, "x": 0.5, "y": 0.95, "width_ratio": 0.9, "contrast_ratio": 2.0}],
+            "crop": {"subject_preserved": False, "method": "blind-center"},
+            "shots": ["same", "same"], "audio_sync_ms": 300, "frame_samples": [{"collision": True, "ui_safe": False}]
+        }
+        failed = validate_short(bad)
+        self.assertTrue({"sentence_boundaries", "caption_words", "caption_lines", "caption_width", "safe_zone", "contrast", "subject_preservation", "shot_variation", "audio_sync", "frame_collisions"}.issubset(failed))
+
+    def test_smoke_short_passes_visual_contract_and_has_traceable_source(self):
+        pipeline = Pipeline(self.root, self.config)
+        job = pipeline.create_job("How Roman roads shaped Europe")
+        result = pipeline.run(job["id"], smoke=True)
+        self.assertTrue(all(not validate_short(short) for short in result["shorts"]))
+        self.assertTrue(all("source" in short for short in result["shorts"]))
+        self.assertTrue((self.root / "review" / f'{job["id"]}-contact-sheet.html').exists())
 
     def test_resume_skips_completed_stages(self):
         pipeline = Pipeline(self.root, self.config)

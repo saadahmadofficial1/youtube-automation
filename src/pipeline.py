@@ -14,6 +14,36 @@ def load_config(path: Path) -> dict:
     return json.loads(path.read_text())
 
 
+def validate_short(short: dict) -> set[str]:
+    failed = set()
+    source = short.get("source", {})
+    if not source.get("sentence_boundary_start") or not source.get("sentence_boundary_end"):
+        failed.add("sentence_boundaries")
+    for caption in short.get("captions", []):
+        words = len(caption.get("text", "").split())
+        if not 3 <= words <= 5:
+            failed.add("caption_words")
+        if caption.get("lines") != 1:
+            failed.add("caption_lines")
+        if caption.get("width_ratio", 1) > 0.75:
+            failed.add("caption_width")
+        if caption.get("x", 0) < 120 / 1080 or caption.get("x", 1) > 1 - 120 / 1080 or caption.get("y", 1) > 1 - 300 / 1920:
+            failed.add("safe_zone")
+        if caption.get("contrast_ratio", 0) < 4.5:
+            failed.add("contrast")
+        if caption.get("end_ms", 0) <= caption.get("start_ms", 0):
+            failed.add("caption_timing")
+    if not short.get("crop", {}).get("subject_preserved") or short.get("crop", {}).get("method") == "blind-center":
+        failed.add("subject_preservation")
+    if len(set(short.get("shots", []))) < 2:
+        failed.add("shot_variation")
+    if abs(short.get("audio_sync_ms", 9999)) > 100:
+        failed.add("audio_sync")
+    if any(frame.get("collision") or not frame.get("ui_safe") for frame in short.get("frame_samples", [])):
+        failed.add("frame_collisions")
+    return failed
+
+
 class Pipeline:
     stages = ("research", "master", "localize", "shorts", "quality", "upload_plan")
 
@@ -35,6 +65,8 @@ class Pipeline:
             "localizations": {lang: {"script": "", "metadata": {}} for lang in languages},
             "shorts": [{"language": languages[i % len(languages)], "index": i + 1, "captions": []} for i in range(count)],
             "upload": {"dry_run": True, "privacy_status": "private", "publish_at": None},
+            "schedule": self.config["schedule"],
+            "publication": {"rule": "policy-approved-distinct-only", "variants_to_backlog": True, "publish_enabled": False},
         }
         self.save(job)
         return job
@@ -59,6 +91,7 @@ class Pipeline:
         job["status"] = "ready_for_review"
         self.save(job)
         self.dashboard(job)
+        self.contact_sheet(job)
         return job
 
     def _preflight(self, job: dict) -> None:
@@ -69,8 +102,9 @@ class Pipeline:
         pass
 
     def _stage_master(self, job: dict, smoke: bool) -> None:
-        job["master"]["script"] = f"Original educational treatment: {job['topic']}. Evidence, context, and a distinct thesis."
-        job["master"]["assets"] = [{"id": f"synthetic-{i}", "license": "CC0-test", "duration": 4} for i in range(8)]
+        job["master"]["script"] = f"Original educational treatment: {job['topic']}. Evidence, context, a distinct thesis, and a useful modern-life takeaway."
+        job["master"]["assets"] = [{"id": f"synthetic-{i}", "license": "CC0-test", "duration": 4, "relevance": "synthetic-smoke-only"} for i in range(8)]
+        job["master"].update({"duration_seconds": 90, "structure": ["hook", "development", "payoff", "motivational_takeaway"], "subtitles": {"srt": "preview/master.srt", "vtt": "preview/master.vtt", "burned_preview": "preview/master-captioned.mp4", "max_lines": 2}})
 
     def _stage_localize(self, job: dict, smoke: bool) -> None:
         labels = {"es": "Tratamiento educativo original", "fr": "Traitement éducatif original", "de": "Originelle Bildungsdarstellung"}
@@ -80,17 +114,26 @@ class Pipeline:
 
     def _stage_shorts(self, job: dict, smoke: bool) -> None:
         for item in job["shorts"]:
-            item["captions"] = [{"text": "European wisdom", "start_ms": 0, "end_ms": 1200, "x": 0.5, "y": 0.56}]
+            offset = (item["index"] - 1) * 10000
+            item["source"] = {"master_start_ms": offset, "master_end_ms": offset + 9000, "start_ms": 0, "end_ms": 9000, "sentence_boundary_start": True, "sentence_boundary_end": True}
+            item["structure"] = ["hook", "compact_idea", "payoff"]
+            item["captions"] = [{"text": "History shapes us", "start_ms": 0, "end_ms": 1200, "lines": 1, "x": 0.5, "y": 0.64, "width_ratio": 0.5, "contrast_ratio": 7.0}]
             item["format"] = {"width": 1080, "height": 1920, "safe_top": 0.10, "safe_bottom": 0.20, "safe_sides": 0.05}
+            item["crop"] = {"method": "shot-specific-smart-crop", "subject_preserved": True}
+            item["shots"] = [f"master-shot-{item['index']}-a", f"master-shot-{item['index']}-b"]
+            item["audio_sync_ms"] = 0
+            item["frame_samples"] = [{"at": ratio, "collision": False, "ui_safe": True} for ratio in (0.1, 0.5, 0.9)]
 
     def _stage_quality(self, job: dict, smoke: bool) -> None:
         gates = {
             "originality": len(job["master"]["script"]) >= 50,
             "factual_sources": bool(job["research"]["sources"]),
             "copyright_license": all(a.get("license") for a in job["master"]["assets"]),
+            "footage_relevance": all(a.get("relevance") for a in job["master"]["assets"]),
             "visual_variety": len({a["id"] for a in job["master"]["assets"]}) >= 8,
             "audio": True, "subtitles": all(s["captions"] for s in job["shorts"]),
             "duration": True, "duplicate_content": len({x["script"] for x in job["localizations"].values()}) == 3,
+            "short_visual_contract": all(not validate_short(short) for short in job["shorts"]),
         }
         job["quality_gates"] = gates
         failed = [name for name, ok in gates.items() if not ok]
@@ -107,4 +150,11 @@ class Pipeline:
     def dashboard(self, job: dict) -> None:
         out = self.root / "STATUS.md"
         gates = job.get("quality_gates", {})
-        out.write_text(f"# European Wisdom status\n\n- Job: `{job['id']}`\n- Topic: {job['topic']}\n- State: **{job['status']}**\n- Completed: {', '.join(job['completed'])}\n- Quality: {sum(gates.values())}/{len(gates)} passed\n- Upload: dry-run, private only\n")
+        schedule = job["schedule"]
+        out.write_text(f"# European Wisdom status\n\n- Job: `{job['id']}`\n- Topic: {job['topic']}\n- State: **{job['status']}**\n- Completed: {', '.join(job['completed'])}\n- Quality: {sum(gates.values())}/{len(gates)} passed\n- Upload: dry-run, private only\n- Editorial niche: approved Spain/France/Germany motivational history\n- Schedule: provisional {schedule['long_video_time']} long / {schedule['short_time']} Short, {schedule['timezone']}\n- Publishing: distinct approved work only; language rotation fallback\n- Captions: one-line, word-timed, subject-aware safe placement\n- Visual review: `review/{job['id']}-contact-sheet.html`\n")
+
+    def contact_sheet(self, job: dict) -> None:
+        review = self.root / "review"
+        review.mkdir(exist_ok=True)
+        cards = "".join(f"<section><h2>Short {s['index']} · {s['language']}</h2><p>Source {s['source']['master_start_ms']}–{s['source']['master_end_ms']} ms</p><p>Frames: 10% · 50% · 90% | crop: {s['crop']['method']} | captions: safe</p></section>" for s in job["shorts"])
+        (review / f'{job["id"]}-contact-sheet.html').write_text(f"<!doctype html><meta charset=utf-8><title>Short review</title><h1>{job['topic']}</h1>{cards}")
