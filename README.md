@@ -24,6 +24,9 @@ One manifest under `jobs/` is canonical and checkpointed after every stage. Re-r
 - Provisional schedule: long video 19:00 and Short 12:30 `Europe/Paris`; analytics overrides timing after OAuth access. Language rotation: Mon/Thu/Sun FR, Tue/Fri ES, Wed/Sat DE, with Sunday allowed to use best-performing theme.
 - Multi-language audio: preferred with translated metadata if YouTube Studio confirms eligibility; otherwise language rotation. No eligibility is assumed.
 - Shorts: semantic self-contained extraction with traceable master timestamps, sentence-safe cuts, shot-specific smart crop, subject-aware one-line captions, and sampled-frame review artifact.
+- Recovery: durable scene manifest records timing, asset origin/reality/rights, narration readiness, claim sources, revision history, and Short parent-scene lineage. Scene repair preserves good scenes and invalidates downstream stages.
+- Review boundary: separate editorial and publication approvals. Simulated/stale narration, unresolved claims/rights, or uncertain upload state fail closed; future account-backed uncertain uploads require channel reconciliation before retry.
+- Analytics design: future local SQLite, separate long/Short baselines, simulated data excluded, and learnings require human approval. Disabled until OAuth and real channel data exist.
 
 ## Required before production
 

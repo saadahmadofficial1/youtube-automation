@@ -105,6 +105,55 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual("private", receipt["privacy_status"])
         self.assertNotIn("access_token", json.dumps(receipt))
 
+    def test_scene_manifest_preserves_provenance_readiness_and_revision_state(self):
+        pipeline = Pipeline(self.root, self.config)
+        job = pipeline.create_job("How Roman roads shaped Europe")
+        result = pipeline.run(job["id"], smoke=True)
+        scene = result["master"]["scenes"][0]
+        self.assertEqual("scene-01", scene["id"])
+        self.assertEqual("simulated", scene["asset"]["reality"])
+        self.assertEqual("ready", scene["narration"]["status"])
+        self.assertTrue(scene["claims"][0]["source_ids"])
+        self.assertEqual(1, scene["revision"])
+
+    def test_shorts_retain_parent_scene_lineage(self):
+        pipeline = Pipeline(self.root, self.config)
+        job = pipeline.create_job("How Roman roads shaped Europe")
+        result = pipeline.run(job["id"], smoke=True)
+        self.assertTrue(all(short["parent_job_id"] == job["id"] for short in result["shorts"]))
+        self.assertTrue(all(short["source_scene_ids"] for short in result["shorts"]))
+
+    def test_review_and_upload_boundary_fail_closed(self):
+        pipeline = Pipeline(self.root, self.config)
+        job = pipeline.create_job("How Roman roads shaped Europe")
+        result = pipeline.run(job["id"], smoke=True)
+        self.assertEqual({"editorial": "pending", "publication": "pending"}, result["review"])
+        receipt = pipeline.upload(job["id"])
+        self.assertEqual("simulation_only", receipt["state"])
+        self.assertFalse(receipt["account_accessed"])
+        self.assertFalse(receipt["reconciliation_required"])
+
+    def test_quality_rejects_stale_narration_or_unverified_claim(self):
+        pipeline = Pipeline(self.root, self.config)
+        job = pipeline.create_job("How Roman roads shaped Europe")
+        pipeline._stage_master(job, smoke=True)
+        pipeline._stage_shorts(job, smoke=True)
+        job["master"]["scenes"][0]["narration"]["status"] = "stale"
+        job["master"]["scenes"][1]["claims"][0]["verified"] = False
+        with self.assertRaises(QualityError):
+            pipeline._stage_quality(job, smoke=True)
+
+    def test_scene_repair_invalidates_only_scene_and_downstream_stages(self):
+        pipeline = Pipeline(self.root, self.config)
+        job = pipeline.create_job("How Roman roads shaped Europe")
+        pipeline.run(job["id"], smoke=True)
+        repaired = pipeline.repair_scene(job["id"], "scene-02", narration="Corrected evidence beat")
+        scene = repaired["master"]["scenes"][1]
+        self.assertEqual(2, scene["revision"])
+        self.assertEqual("stale", scene["narration"]["status"])
+        self.assertEqual("queued", repaired["status"])
+        self.assertEqual(["research", "master"], repaired["completed"])
+
 
 if __name__ == "__main__":
     unittest.main()

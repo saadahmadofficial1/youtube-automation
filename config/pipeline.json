@@ -50,5 +50,7 @@
   },
   "cadence": {"master_topics_per_day": 1, "localized_long_per_master": 3, "shorts_total": 6},
   "policy_limits": {"max_master_topics_per_day": 1, "max_shorts_per_master": 6, "human_review_required": true},
+  "workflow": {"review_phases": ["editorial", "publication"], "scene_repair_invalidates_downstream": true, "narration_statuses_blocking": ["missing", "stale", "simulated", "failed"], "uncertain_upload_requires_channel_reconciliation": true},
+  "analytics": {"storage": "local_sqlite_future", "baselines": ["long", "short"], "simulated_data_excluded": true, "human_approval_required_for_learnings": true, "enabled": false},
   "providers": {"footage": ["archive.org", "wikimedia", "nasa", "pexels-free-key"], "stock_keys_optional": true, "zero_key_open_archive_required": true, "tts": "piper", "captions": "word-timed-language-checked", "render": ["project-masterpiece-remotion", "openmontage-hyperframes", "ffmpeg"]}
 }

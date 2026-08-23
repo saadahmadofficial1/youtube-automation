@@ -7,3 +7,5 @@ Short QA checks one-line 3–5-word caption events, width, 120px side and 300px 
 OpenMontage is AGPL-3.0. Keep checkout isolated, preserve its license/notices, review obligations before network deployment, and upgrade only by changing a pinned commit after tests. Project-Masterpiece is referenced, not modified or redistributed.
 
 Synthetic smoke assets are test-only and must never be published.
+
+Production scenes retain claim-to-source links, asset rights/reality, narration readiness, timing, and revision history. Missing, stale, simulated, or failed production narration blocks approval. Scene repairs invalidate downstream localization, Shorts, QA, and upload plans while preserving unaffected scene records.

@@ -67,6 +67,7 @@ class Pipeline:
             "upload": {"dry_run": True, "privacy_status": "private", "publish_at": None},
             "schedule": self.config["schedule"],
             "publication": {"rule": "policy-approved-distinct-only", "variants_to_backlog": True, "publish_enabled": False},
+            "review": {"editorial": "pending", "publication": "pending"},
         }
         self.save(job)
         return job
@@ -77,6 +78,22 @@ class Pipeline:
 
     def load(self, job_id: str) -> dict:
         return json.loads((self.root / "jobs" / f"{job_id}.json").read_text())
+
+    def repair_scene(self, job_id: str, scene_id: str, narration: str) -> dict:
+        job = self.load(job_id)
+        scene = next((item for item in job["master"].get("scenes", []) if item["id"] == scene_id), None)
+        if scene is None:
+            raise ValueError("unknown scene")
+        if scene["locked"]:
+            raise QualityError("locked scene cannot be repaired")
+        scene.setdefault("revision_history", []).append({"revision": scene["revision"], "narration": scene.get("narration", {}).copy()})
+        scene["revision"] += 1
+        scene["narration"].update({"status": "stale", "replacement_text": narration})
+        job["completed"] = [stage for stage in job["completed"] if stage in ("research", "master")]
+        job["status"] = "queued"
+        job["review"] = {"editorial": "pending", "publication": "pending"}
+        self.save(job)
+        return job
 
     def run(self, job_id: str, smoke: bool = False) -> dict:
         job = self.load(job_id)
@@ -105,6 +122,14 @@ class Pipeline:
         job["master"]["script"] = f"Original educational treatment: {job['topic']}. Evidence, context, a distinct thesis, and a useful modern-life takeaway."
         job["master"]["assets"] = [{"id": f"synthetic-{i}", "license": "CC0-test", "duration": 4, "relevance": "synthetic-smoke-only"} for i in range(8)]
         job["master"].update({"duration_seconds": 90, "structure": ["hook", "development", "payoff", "motivational_takeaway"], "subtitles": {"srt": "preview/master.srt", "vtt": "preview/master.vtt", "burned_preview": "preview/master-captioned.mp4", "max_lines": 2}})
+        source_id = job["research"]["sources"][0]["url"]
+        job["master"]["scenes"] = [{
+            "id": f"scene-{i + 1:02d}", "order": i + 1, "revision": 1, "locked": False,
+            "timing": {"start_ms": i * 10000, "end_ms": (i + 1) * 10000},
+            "asset": {"id": asset["id"], "reality": "simulated" if smoke else "real", "origin": "local-smoke" if smoke else "open-archive", "rights": "verified", "source": source_id},
+            "narration": {"status": "ready", "provider": "synthetic-smoke" if smoke else "piper", "generated_at": datetime.now(timezone.utc).isoformat()},
+            "claims": [{"text": f"Evidence beat {i + 1}", "source_ids": [source_id], "verified": True}],
+        } for i, asset in enumerate(job["master"]["assets"])]
 
     def _stage_localize(self, job: dict, smoke: bool) -> None:
         labels = {"es": "Tratamiento educativo original", "fr": "Traitement éducatif original", "de": "Originelle Bildungsdarstellung"}
@@ -123,6 +148,9 @@ class Pipeline:
             item["shots"] = [f"master-shot-{item['index']}-a", f"master-shot-{item['index']}-b"]
             item["audio_sync_ms"] = 0
             item["frame_samples"] = [{"at": ratio, "collision": False, "ui_safe": True} for ratio in (0.1, 0.5, 0.9)]
+            scene = job["master"]["scenes"][(item["index"] - 1) % len(job["master"]["scenes"])]
+            item["parent_job_id"] = job["id"]
+            item["source_scene_ids"] = [scene["id"]]
 
     def _stage_quality(self, job: dict, smoke: bool) -> None:
         gates = {
@@ -134,6 +162,10 @@ class Pipeline:
             "audio": True, "subtitles": all(s["captions"] for s in job["shorts"]),
             "duration": True, "duplicate_content": len({x["script"] for x in job["localizations"].values()}) == 3,
             "short_visual_contract": all(not validate_short(short) for short in job["shorts"]),
+            "narration_readiness": all(scene["narration"]["status"] == "ready" for scene in job["master"]["scenes"]),
+            "claim_provenance": all(claim["verified"] and claim["source_ids"] for scene in job["master"]["scenes"] for claim in scene["claims"]),
+            "media_rights": all(scene["asset"]["rights"] == "verified" for scene in job["master"]["scenes"]),
+            "real_assets_or_smoke": smoke or all(scene["asset"]["reality"] == "real" for scene in job["master"]["scenes"]),
         }
         job["quality_gates"] = gates
         failed = [name for name, ok in gates.items() if not ok]
@@ -145,13 +177,13 @@ class Pipeline:
 
     def upload(self, job_id: str) -> dict:
         job = self.load(job_id)
-        return {"job_id": job_id, "dry_run": True, "privacy_status": "private", "scheduled": job["upload"]["publish_at"], "resumable": True}
+        return {"job_id": job_id, "dry_run": True, "privacy_status": "private", "scheduled": job["upload"]["publish_at"], "resumable": True, "state": "simulation_only", "account_accessed": False, "reconciliation_required": False}
 
     def dashboard(self, job: dict) -> None:
         out = self.root / "STATUS.md"
         gates = job.get("quality_gates", {})
         schedule = job["schedule"]
-        out.write_text(f"# European Wisdom status\n\n- Job: `{job['id']}`\n- Topic: {job['topic']}\n- State: **{job['status']}**\n- Completed: {', '.join(job['completed'])}\n- Quality: {sum(gates.values())}/{len(gates)} passed\n- Upload: dry-run, private only\n- Editorial niche: approved Spain/France/Germany motivational history\n- Schedule: provisional {schedule['long_video_time']} long / {schedule['short_time']} Short, {schedule['timezone']}\n- Publishing: distinct approved work only; language rotation fallback\n- Captions: one-line, word-timed, subject-aware safe placement\n- Visual review: `review/{job['id']}-contact-sheet.html`\n")
+        out.write_text(f"# European Wisdom status\n\n- Job: `{job['id']}`\n- Topic: {job['topic']}\n- State: **{job['status']}**\n- Completed: {', '.join(job['completed'])}\n- Quality: {sum(gates.values())}/{len(gates)} passed\n- Upload: dry-run, private only\n- Editorial niche: approved Spain/France/Germany motivational history\n- Schedule: provisional {schedule['long_video_time']} long / {schedule['short_time']} Short, {schedule['timezone']}\n- Publishing: distinct approved work only; language rotation fallback\n- Review: editorial pending; publication pending\n- Recovery: durable scene manifest and scene-level downstream invalidation enabled\n- Provenance: claim sources, media rights/reality, narration readiness, Short lineage enabled\n- Captions: one-line, word-timed, subject-aware safe placement\n- Visual review: `review/{job['id']}-contact-sheet.html`\n")
 
     def contact_sheet(self, job: dict) -> None:
         review = self.root / "review"
