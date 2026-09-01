@@ -1,0 +1,14 @@
+{
+  "client_file": "config/credentials.json",
+  "token_file": "config/youtube-token.json",
+  "client_type": "desktop",
+  "flow": "system_browser_loopback_pkce_s256",
+  "scopes": [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.readonly"
+  ],
+  "consent_granted": false,
+  "account_verified": false,
+  "publish_enabled": false,
+  "default_privacy_status": "private"
+}

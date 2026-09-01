@@ -27,6 +27,7 @@ One manifest under `jobs/` is canonical and checkpointed after every stage. Re-r
 - Recovery: durable scene manifest records timing, asset origin/reality/rights, narration readiness, claim sources, revision history, and Short parent-scene lineage. Scene repair preserves good scenes and invalidates downstream stages.
 - Review boundary: separate editorial and publication approvals. Simulated/stale narration, unresolved claims/rights, or uncertain upload state fail closed; future account-backed uncertain uploads require channel reconciliation before retry.
 - Analytics design: future local SQLite, separate long/Short baselines, simulated data excluded, and learnings require human approval. Disabled until OAuth and real channel data exist.
+- OAuth: existing Desktop client stored locally at gitignored `config/credentials.json` with mode `0600`. Consent not started. Future least-privilege request is `youtube.upload` + `youtube.readonly`; see `docs/YOUTUBE_OAUTH.md`.
 
 ## Required before production
 

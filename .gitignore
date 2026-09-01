@@ -3,5 +3,7 @@ renders/
 vendor/OpenMontage/
 .env
 client_secret*.json
+config/credentials.json
+config/youtube-token.json
 token*.json
 __pycache__/
