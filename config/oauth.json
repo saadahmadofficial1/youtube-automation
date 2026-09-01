@@ -7,8 +7,8 @@
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly"
   ],
-  "consent_granted": false,
-  "account_verified": false,
+  "consent_granted": true,
+  "account_verified": true,
   "publish_enabled": false,
   "default_privacy_status": "private"
 }

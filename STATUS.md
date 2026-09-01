@@ -14,6 +14,7 @@
 - Provenance: claim sources, media rights/reality, narration readiness, Short lineage enabled
 - Captions: one-line, word-timed, subject-aware safe placement
 - Visual review: `review/4594cec87dee-contact-sheet.html`
-- OAuth client: local schema validated; consent/token/account access not started
-- OAuth scopes pending consent: `youtube.upload`, `youtube.readonly`
+- OAuth: consent complete; configured European Wisdom target confirmed read-only
+- OAuth scopes granted: `youtube.upload`, `youtube.readonly`
+- Token: local, gitignored, mode `0600`
 - Publish enablement: false; private dry-run unchanged

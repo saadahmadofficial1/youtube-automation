@@ -5,5 +5,7 @@ vendor/OpenMontage/
 client_secret*.json
 config/credentials.json
 config/youtube-token.json
+config/oauth-state.json
+config/.oauth-consent-url
 token*.json
 __pycache__/
