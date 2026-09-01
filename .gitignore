@@ -9,3 +9,7 @@ config/oauth-state.json
 config/.oauth-consent-url
 token*.json
 __pycache__/
+pilots/*/assets/
+pilots/*/audio/
+pilots/*/scenes/
+pilots/*/output/

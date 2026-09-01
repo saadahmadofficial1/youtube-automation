@@ -11,6 +11,8 @@ python3 -m src.cli upload JOB_ID
 python3 -m unittest discover -s tests -v
 ```
 
+First real local pilot: `pilots/balmis-es/`. Rebuild with `python3 scripts/build_balmis_pilot.py`; generated media stays gitignored. Review `manifest.json`, `qa.json`, contact sheets, 69.9-second Spanish master, and 37.3-second semantic Short before any private upload approval.
+
 One manifest under `jobs/` is canonical and checkpointed after every stage. Re-running skips completed stages. Daily default: one original 60–120 second topic, ES/FR/DE backlog variants, and up to six total Shorts. Only distinct, policy-approved content may publish; human review remains required.
 
 ## Architecture

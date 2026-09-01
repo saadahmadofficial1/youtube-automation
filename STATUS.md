@@ -18,3 +18,6 @@
 - OAuth scopes granted: `youtube.upload`, `youtube.readonly`
 - Token: local, gitignored, mode `0600`
 - Publish enablement: false; private dry-run unchanged
+- Pilot: Balmis expedition, Spanish, 69.9s master + 37.3s Short
+- Pilot state: ready for editorial review; no upload attempted
+- Pilot QA: 6 attributed visuals, 3 factual sources, master/Short contact sheets passed

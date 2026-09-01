@@ -1,0 +1,149 @@
+{
+  "title": "La expedición que llevó una vacuna viva a través del mundo",
+  "language": "es",
+  "topic": "Expedición Balmis",
+  "duration_seconds": 69.922404,
+  "status": "editorial_review_required",
+  "upload": {
+    "enabled": false,
+    "privacy": "private",
+    "attempted": false
+  },
+  "sources": [
+    {
+      "title": "Ministerio de Cultura — Expedición Balmis",
+      "url": "https://www.cultura.gob.es/en/cultura/areas/archivos/mc/centros/cida/4-difusion-cooperacion/4-1-guias-de-lectura/homenaje-personal-sanitario/expedicion-balmis.html"
+    },
+    {
+      "title": "Biblioteca Nacional de España — prensa de la época",
+      "url": "https://www.bne.es/es/blog/blog-bne/la-expedicion-de-la-vacuna-de-balmis-en-la-prensa-de-la-epoca"
+    },
+    {
+      "title": "PubMed — first immunization campaign",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19329842/"
+    }
+  ],
+  "timeline": [
+    {
+      "scene_id": "scene-01",
+      "start": 0.0,
+      "end": 10.300567,
+      "narration": "En 1803, un barco salió de A Coruña con una misión que parecía imposible: llevar una vacuna viva al otro lado del océano, sin neveras, sin aviones y sin laboratorios modernos.",
+      "asset": {
+        "scene": 1,
+        "title": "Plano de Manila (LOC 91683652)",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Plano_de_Manila,_este_plano_contiene_una_pte._de_la_Ya._de_Lubzon_y_otra_de_la_de_Mindoro_y_en_la_primero_esta,_la_Bah%C3%ADa_de_Manila_cituada_en_desta_ciudad_en_los_14_gs._30_ms._N._y_longd._de_135_gs._LOC_91683652.jpg",
+        "license": "Public domain",
+        "artist": "Pedro Rivelles",
+        "local_file": "assets/scene-01.jpg"
+      }
+    },
+    {
+      "scene_id": "scene-02",
+      "start": 10.300567,
+      "end": 20.042903,
+      "narration": "La viruela mataba y dejaba cicatrices en todo el mundo. Edward Jenner había demostrado una nueva forma de protección, pero el material vacunal perdía eficacia durante las largas travesías.",
+      "asset": {
+        "scene": 2,
+        "title": "Edward Jenner by James Northcote",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Edward_Jenner_by_James_Northcote.jpg",
+        "license": "Public domain",
+        "artist": "James Northcote",
+        "local_file": "assets/scene-02.jpg"
+      }
+    },
+    {
+      "scene_id": "scene-03",
+      "start": 20.042903,
+      "end": 31.214081999999998,
+      "narration": "El médico español Francisco Javier Balmis propuso una expedición financiada por Carlos cuarto. No bastaba con transportar la vacuna: también debían enseñar a conservarla y crear juntas locales de vacunación.",
+      "asset": {
+        "scene": 3,
+        "title": "Francisco J. Balmis",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Francisco_J._Balmis_(49918891388).jpg",
+        "license": "CC BY 2.0",
+        "artist": "Philipp von Kapff",
+        "local_file": "assets/scene-03.jpg"
+      }
+    },
+    {
+      "scene_id": "scene-04",
+      "start": 31.214081999999998,
+      "end": 44.079502,
+      "narration": "La solución fue una cadena humana. Veintidós niños transportaron el fluido vacunal de brazo en brazo, bajo el cuidado de Isabel Zendal. Fue una hazaña sanitaria, pero también una historia que exige recordar la vulnerabilidad de esos niños.",
+      "asset": {
+        "scene": 4,
+        "title": "Monumento a Isabel Zendal",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Monumento_a_Isabel_Zendal.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Jglamela",
+        "local_file": "assets/scene-04.jpg"
+      }
+    },
+    {
+      "scene_id": "scene-05",
+      "start": 44.079502,
+      "end": 56.677892,
+      "narration": "La expedición llegó a Canarias, América y Filipinas. José Salvany dirigió una ruta por Sudamérica, mientras Balmis continuó hacia México y el Pacífico. En cada escala, el conocimiento debía sobrevivir tanto como la vacuna.",
+      "asset": {
+        "scene": 5,
+        "title": "Mapa de la América Española en 1800",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Mapa_de_la_Am%C3%A9rica_Espa%C3%B1ola_en_1800.png",
+        "license": "CC BY 4.0",
+        "artist": "Floppa Historico",
+        "local_file": "assets/scene-05.png"
+      }
+    },
+    {
+      "scene_id": "scene-06",
+      "start": 56.677892,
+      "end": 69.922404,
+      "narration": "Su legado no es una leyenda de héroes perfectos. Es una lección sobre cooperación, logística y responsabilidad. Cuando una idea puede salvar vidas, el valor no consiste solo en imaginarla: consiste en construir la cadena humana que la hace llegar.",
+      "asset": {
+        "scene": 6,
+        "title": "Ang Espedisyong Balmis historical marker",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Ang_Espedisyong_Balmis_NHI_historical_marker.webp",
+        "license": "CC0",
+        "artist": "Eugene Alvin Villar",
+        "local_file": "assets/scene-06.png"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short-01",
+      "duration_seconds": 37.281110999999996,
+      "source_timeline": [
+        {
+          "source_scene_id": "scene-03",
+          "source_start": 20.042903,
+          "source_end": 31.214081999999998,
+          "start": 0.0,
+          "end": 11.171178999999999,
+          "narration": "El médico español Francisco Javier Balmis propuso una expedición financiada por Carlos cuarto. No bastaba con transportar la vacuna: también debían enseñar a conservarla y crear juntas locales de vacunación.",
+          "crop_x_ratio": 0.48
+        },
+        {
+          "source_scene_id": "scene-04",
+          "source_start": 31.214081999999998,
+          "source_end": 44.079502,
+          "start": 11.171178999999999,
+          "end": 24.036599,
+          "narration": "La solución fue una cadena humana. Veintidós niños transportaron el fluido vacunal de brazo en brazo, bajo el cuidado de Isabel Zendal. Fue una hazaña sanitaria, pero también una historia que exige recordar la vulnerabilidad de esos niños.",
+          "crop_x_ratio": 0.42
+        },
+        {
+          "source_scene_id": "scene-06",
+          "source_start": 56.677892,
+          "source_end": 69.922404,
+          "start": 24.036599,
+          "end": 37.281110999999996,
+          "narration": "Su legado no es una leyenda de héroes perfectos. Es una lección sobre cooperación, logística y responsabilidad. Cuando una idea puede salvar vidas, el valor no consiste solo en imaginarla: consiste en construir la cadena humana que la hace llegar.",
+          "crop_x_ratio": 0.5
+        }
+      ],
+      "status": "visual_review_required",
+      "upload_attempted": false
+    }
+  ]
+}

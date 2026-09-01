@@ -1,0 +1,43 @@
+{
+  "reviewed_at": "2026-09-01",
+  "status": "ready_for_editorial_review",
+  "master": {
+    "duration_seconds": 69.933,
+    "resolution": "1920x1080",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "integrated_loudness_lufs": -17.82,
+    "subtitle_events": 36,
+    "maximum_words_per_event": 6,
+    "maximum_visual_lines": 2,
+    "distinct_visual_sources": 6,
+    "contact_sheet_review": "passed"
+  },
+  "short_01": {
+    "duration_seconds": 37.3,
+    "resolution": "1080x1920",
+    "source_scene_ids": ["scene-03", "scene-04", "scene-06"],
+    "sentence_boundary_cuts": "passed",
+    "source_timestamp_traceability": "passed",
+    "shot_specific_crop": "passed",
+    "subject_preservation": "passed",
+    "subtitle_events": 28,
+    "maximum_words_per_event": 4,
+    "maximum_visual_lines": 1,
+    "bottom_safety_px": 300,
+    "side_safety_px": 120,
+    "contact_sheet_review": "passed",
+    "audio_sync": "source_audio_preserved"
+  },
+  "rights_and_facts": {
+    "claim_sources": 3,
+    "attributed_visual_assets": 6,
+    "license_gate": "passed",
+    "fabricated_history_gate": "passed"
+  },
+  "upload": {
+    "attempted": false,
+    "publish_enabled": false,
+    "privacy_default": "private"
+  }
+}
