@@ -15,7 +15,7 @@ French Short performance of about 1,000 views is a weak positive signal only. It
 
 ## Localization and captions
 
-ES/FR/DE wording receives language review. Captions require word timing, centered mobile-safe placement, readable contrast/size, subtitle completeness, and final visual QA.
+ES/FR/DE wording receives language review. Short captions use one concise line with subtle shadow and no black backing. Horizontal masters use longer film-style phrases, at most two lines, with white text and a light shadow—never boxed captions. Narration targets a calm 135 words per minute. All captions require correct timing, safe placement, readable contrast, subtitle completeness, and final visual QA.
 
 Localized variants enter backlog. Publish only distinct, reviewed work following language rotation. Prefer one video with multi-language audio and translated metadata only after YouTube Studio eligibility is manually confirmed.
 

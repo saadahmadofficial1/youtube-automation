@@ -2,7 +2,7 @@
   "title": "La expedición que llevó una vacuna viva a través del mundo",
   "language": "es",
   "topic": "Expedición Balmis",
-  "duration_seconds": 69.922404,
+  "duration_seconds": 76.737144,
   "status": "editorial_review_required",
   "upload": {
     "enabled": false,
@@ -27,7 +27,7 @@
     {
       "scene_id": "scene-01",
       "start": 0.0,
-      "end": 10.300567,
+      "end": 11.29712,
       "narration": "En 1803, un barco salió de A Coruña con una misión que parecía imposible: llevar una vacuna viva al otro lado del océano, sin neveras, sin aviones y sin laboratorios modernos.",
       "asset": {
         "scene": 1,
@@ -40,8 +40,8 @@
     },
     {
       "scene_id": "scene-02",
-      "start": 10.300567,
-      "end": 20.042903,
+      "start": 11.29712,
+      "end": 21.989524,
       "narration": "La viruela mataba y dejaba cicatrices en todo el mundo. Edward Jenner había demostrado una nueva forma de protección, pero el material vacunal perdía eficacia durante las largas travesías.",
       "asset": {
         "scene": 2,
@@ -54,8 +54,8 @@
     },
     {
       "scene_id": "scene-03",
-      "start": 20.042903,
-      "end": 31.214081999999998,
+      "start": 21.989524,
+      "end": 34.250363,
       "narration": "El médico español Francisco Javier Balmis propuso una expedición financiada por Carlos cuarto. No bastaba con transportar la vacuna: también debían enseñar a conservarla y crear juntas locales de vacunación.",
       "asset": {
         "scene": 3,
@@ -68,8 +68,8 @@
     },
     {
       "scene_id": "scene-04",
-      "start": 31.214081999999998,
-      "end": 44.079502,
+      "start": 34.250363,
+      "end": 48.37932,
       "narration": "La solución fue una cadena humana. Veintidós niños transportaron el fluido vacunal de brazo en brazo, bajo el cuidado de Isabel Zendal. Fue una hazaña sanitaria, pero también una historia que exige recordar la vulnerabilidad de esos niños.",
       "asset": {
         "scene": 4,
@@ -82,8 +82,8 @@
     },
     {
       "scene_id": "scene-05",
-      "start": 44.079502,
-      "end": 56.677892,
+      "start": 48.37932,
+      "end": 62.206418,
       "narration": "La expedición llegó a Canarias, América y Filipinas. José Salvany dirigió una ruta por Sudamérica, mientras Balmis continuó hacia México y el Pacífico. En cada escala, el conocimiento debía sobrevivir tanto como la vacuna.",
       "asset": {
         "scene": 5,
@@ -96,8 +96,8 @@
     },
     {
       "scene_id": "scene-06",
-      "start": 56.677892,
-      "end": 69.922404,
+      "start": 62.206418,
+      "end": 76.737144,
       "narration": "Su legado no es una leyenda de héroes perfectos. Es una lección sobre cooperación, logística y responsabilidad. Cuando una idea puede salvar vidas, el valor no consiste solo en imaginarla: consiste en construir la cadena humana que la hace llegar.",
       "asset": {
         "scene": 6,
@@ -112,32 +112,32 @@
   "shorts": [
     {
       "id": "short-01",
-      "duration_seconds": 37.281110999999996,
+      "duration_seconds": 40.920522000000005,
       "source_timeline": [
         {
           "source_scene_id": "scene-03",
-          "source_start": 20.042903,
-          "source_end": 31.214081999999998,
+          "source_start": 21.989524,
+          "source_end": 34.250363,
           "start": 0.0,
-          "end": 11.171178999999999,
+          "end": 12.260839,
           "narration": "El médico español Francisco Javier Balmis propuso una expedición financiada por Carlos cuarto. No bastaba con transportar la vacuna: también debían enseñar a conservarla y crear juntas locales de vacunación.",
           "crop_x_ratio": 0.48
         },
         {
           "source_scene_id": "scene-04",
-          "source_start": 31.214081999999998,
-          "source_end": 44.079502,
-          "start": 11.171178999999999,
-          "end": 24.036599,
+          "source_start": 34.250363,
+          "source_end": 48.37932,
+          "start": 12.260839,
+          "end": 26.389796,
           "narration": "La solución fue una cadena humana. Veintidós niños transportaron el fluido vacunal de brazo en brazo, bajo el cuidado de Isabel Zendal. Fue una hazaña sanitaria, pero también una historia que exige recordar la vulnerabilidad de esos niños.",
           "crop_x_ratio": 0.42
         },
         {
           "source_scene_id": "scene-06",
-          "source_start": 56.677892,
-          "source_end": 69.922404,
-          "start": 24.036599,
-          "end": 37.281110999999996,
+          "source_start": 62.206418,
+          "source_end": 76.737144,
+          "start": 26.389796,
+          "end": 40.920522000000005,
           "narration": "Su legado no es una leyenda de héroes perfectos. Es una lección sobre cooperación, logística y responsabilidad. Cuando una idea puede salvar vidas, el valor no consiste solo en imaginarla: consiste en construir la cadena humana que la hace llegar.",
           "crop_x_ratio": 0.5
         }

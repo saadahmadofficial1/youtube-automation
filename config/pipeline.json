@@ -37,7 +37,8 @@
     "duration_seconds": [60, 120],
     "structure": ["hook", "development", "payoff", "motivational_takeaway"],
     "visuals": {"varied_relevant_shots_required": true, "slideshow_forbidden": true, "repeated_background_forbidden": true},
-    "subtitles": {"style": "clean_cinematic", "chunking": "phrase_or_sentence", "max_lines": 2, "punctuation_and_language_check": true, "placement": "lower_safe_region", "strong_contrast": true, "animation": "unobtrusive", "outputs": ["srt", "vtt", "burned_preview"]}
+    "narration_words_per_minute": 135,
+    "subtitles": {"style": "clean_cinematic", "chunking": "film_style_long_phrases", "max_lines": 2, "punctuation_and_language_check": true, "placement": "lower_safe_region", "strong_contrast": true, "background": "shadow_only", "animation": "unobtrusive", "outputs": ["srt", "vtt", "burned_preview"]}
   },
   "shorts": {
     "selection": "semantic_self_contained_moments_with_visual_continuity",
@@ -46,7 +47,7 @@
     "source_timestamps_traceable": true,
     "resolution": [1080, 1920],
     "crop": "subject_aware_shot_specific",
-    "captions": {"max_lines": 1, "words_per_event": [3, 5], "word_timed": true, "current_word_highlight": "subtle_optional", "font": "Roboto Bold", "foreground": "#FFFFFF", "outline_or_shadow": "dark", "busy_footage_backing": "restrained_translucent", "placement": "subject_aware_middle_or_lower_safe_band", "safe_sides_px": 120, "safe_bottom_px": 300, "max_width_ratio": 0.75, "emoji_noise": false, "excessive_bounce": false}
+    "captions": {"max_lines": 1, "words_per_event": [3, 5], "word_timed": true, "current_word_highlight": "subtle_optional", "font": "Roboto Bold", "foreground": "#FFFFFF", "outline_or_shadow": "dark", "background": "shadow_only", "placement": "subject_aware_middle_or_lower_safe_band", "safe_sides_px": 120, "safe_bottom_px": 300, "max_width_ratio": 0.75, "emoji_noise": false, "excessive_bounce": false}
   },
   "cadence": {"master_topics_per_day": 1, "localized_long_per_master": 3, "shorts_total": 6},
   "policy_limits": {"max_master_topics_per_day": 1, "max_shorts_per_master": 6, "human_review_required": true},

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 from pathlib import Path
@@ -67,20 +68,20 @@ def caption_chunks(text: str, start: float, end: float, words_per_chunk: int = 6
     return result
 
 
-def main() -> None:
+def main(rebuild: bool = False) -> None:
     for folder in (PILOT / "assets", PILOT / "audio", PILOT / "scenes", PILOT / "output"):
         folder.mkdir(parents=True, exist_ok=True)
     attribution = [commons_asset(title, i) for i, title in enumerate(ASSETS, 1)]
     scene_files, timeline, cursor = [], [], 0.0
     for index, (segment, asset) in enumerate(zip(SEGMENTS, attribution), 1):
         audio = PILOT / "audio" / f"scene-{index:02d}.aiff"
-        if not audio.exists() or audio.stat().st_size < 10_000:
-            run("say", "-v", "Mónica", "-r", "155", "-o", str(audio), segment)
+        if rebuild or not audio.exists() or audio.stat().st_size < 10_000:
+            run("say", "-v", "Mónica", "-r", "135", "-o", str(audio), segment)
         seconds = duration(audio) + 0.25
         image = PILOT / asset["local_file"]
         scene = PILOT / "scenes" / f"scene-{index:02d}.mp4"
         zoom = "min(zoom+0.0007,1.10)" if index % 2 else "if(lte(zoom,1.0),1.10,max(1.0,zoom-0.0007))"
-        if not scene.exists() or scene.stat().st_size < 100_000:
+        if rebuild or not scene.exists() or scene.stat().st_size < 100_000:
             run("ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", str(image), "-i", str(audio), "-vf", f"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,zoompan=z='{zoom}':d=1:s=1920x1080:fps=30,eq=brightness=-0.08:saturation=0.82,drawbox=x=0:y=0:w=iw:h=ih:color=0x000020@0.18:t=fill,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-c:a", "aac", "-b:a", "160k", "-t", f"{seconds:.3f}", str(scene))
         scene_files.append(scene)
         timeline.append({"scene_id": f"scene-{index:02d}", "start": cursor, "end": cursor + seconds, "narration": segment, "asset": asset})
@@ -90,10 +91,10 @@ def main() -> None:
     master = PILOT / "output" / "balmis-es-master.mp4"
     run("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(concat), "-c", "copy", str(master))
     srt = PILOT / "output" / "balmis-es-master.srt"
-    captions = [caption for item in timeline for caption in caption_chunks(item["narration"], item["start"], item["end"])]
+    captions = [caption for item in timeline for caption in caption_chunks(item["narration"], item["start"], item["end"], 12)]
     srt.write_text("\n\n".join(f"{i}\n{timestamp(item['start'])} --> {timestamp(item['end'])}\n{item['text']}" for i, item in enumerate(captions, 1)) + "\n")
     preview = PILOT / "output" / "balmis-es-master-captioned.mp4"
-    style = "FontName=Arial,FontSize=24,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=3,Outline=1,Shadow=1,MarginL=110,MarginR=110,MarginV=70,Alignment=2"
+    style = "FontName=Arial,FontSize=14,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BackColour=&H80000000,BorderStyle=1,Outline=1,Shadow=2,MarginL=70,MarginR=70,MarginV=35,Alignment=2"
     run("ffmpeg", "-y", "-loglevel", "error", "-i", str(master), "-vf", f"subtitles={srt}:force_style='{style}'", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "copy", str(preview))
     (PILOT / "output" / "balmis-es-master.vtt").write_text("WEBVTT\n\n" + "\n\n".join(f"{timestamp(item['start']).replace(',', '.')} --> {timestamp(item['end']).replace(',', '.')}\n{item['text']}" for item in captions) + "\n")
     short_indices = (3, 4, 6)
@@ -117,7 +118,7 @@ def main() -> None:
     short_srt = PILOT / "output" / "balmis-es-short-01.srt"
     short_srt.write_text("\n\n".join(f"{i}\n{timestamp(item['start'])} --> {timestamp(item['end'])}\n{item['text']}" for i, item in enumerate(short_captions, 1)) + "\n")
     short_preview = PILOT / "output" / "balmis-es-short-01-captioned.mp4"
-    short_style = "FontName=Arial,FontSize=9,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=3,Outline=1,Shadow=1,MarginL=48,MarginR=48,MarginV=50,Alignment=2"
+    short_style = "FontName=Arial,FontSize=9,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BackColour=&H80000000,BorderStyle=1,Outline=1,Shadow=2,MarginL=48,MarginR=48,MarginV=50,Alignment=2"
     run("ffmpeg", "-y", "-loglevel", "error", "-i", str(short_raw), "-vf", f"subtitles={short_srt}:force_style='{short_style}'", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "copy", str(short_preview))
     manifest = {"title": "La expedición que llevó una vacuna viva a través del mundo", "language": "es", "topic": "Expedición Balmis", "duration_seconds": cursor, "status": "editorial_review_required", "upload": {"enabled": False, "privacy": "private", "attempted": False}, "sources": [{"title": "Ministerio de Cultura — Expedición Balmis", "url": "https://www.cultura.gob.es/en/cultura/areas/archivos/mc/centros/cida/4-difusion-cooperacion/4-1-guias-de-lectura/homenaje-personal-sanitario/expedicion-balmis.html"}, {"title": "Biblioteca Nacional de España — prensa de la época", "url": "https://www.bne.es/es/blog/blog-bne/la-expedicion-de-la-vacuna-de-balmis-en-la-prensa-de-la-epoca"}, {"title": "PubMed — first immunization campaign", "url": "https://pubmed.ncbi.nlm.nih.gov/19329842/"}], "timeline": timeline, "shorts": [{"id": "short-01", "duration_seconds": short_cursor, "source_timeline": short_timeline, "status": "visual_review_required", "upload_attempted": False}]}
     (PILOT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
@@ -125,4 +126,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--rebuild", action="store_true")
+    main(parser.parse_args().rebuild)

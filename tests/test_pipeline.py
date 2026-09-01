@@ -61,6 +61,11 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(120, captions["safe_sides_px"])
         self.assertEqual(300, captions["safe_bottom_px"])
         self.assertEqual(0.75, captions["max_width_ratio"])
+        self.assertEqual("shadow_only", captions["background"])
+        master_subtitles = self.config["master_video"]["subtitles"]
+        self.assertEqual("film_style_long_phrases", master_subtitles["chunking"])
+        self.assertEqual("shadow_only", master_subtitles["background"])
+        self.assertEqual(135, self.config["master_video"]["narration_words_per_minute"])
 
     def test_short_qa_rejects_overflow_unsafe_and_mid_sentence_cut(self):
         bad = {
