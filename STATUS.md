@@ -5,7 +5,7 @@
 - State: **ready_for_review**
 - Completed: research, master, localize, shorts, quality, upload_plan
 - Quality: 14/14 passed
-- Upload: dry-run, private only
+- Upload: approval-gated resumable publishing available; no real upload attempted
 - Editorial niche: approved Spain/France/Germany motivational history
 - Schedule: provisional 19:00 long / 12:30 Short, Europe/Paris
 - Publishing: distinct approved work only; language rotation fallback
@@ -17,7 +17,7 @@
 - OAuth: consent complete; configured European Wisdom target confirmed read-only
 - OAuth scopes granted: `youtube.upload`, `youtube.readonly`
 - Token: local, gitignored, mode `0600`
-- Publish enablement: false; private dry-run unchanged
+- Publish enablement: explicit approve/publish commands available; per-job approval required
 - Pilot: Balmis expedition, Spanish, 69.9s master + 37.3s Short
 - Pilot state: ready for editorial review; no upload attempted
 - Pilot QA: 6 attributed visuals, 3 factual sources, master/Short contact sheets passed

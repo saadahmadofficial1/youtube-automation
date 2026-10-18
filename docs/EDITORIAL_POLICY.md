@@ -21,4 +21,4 @@ Localized variants enter backlog. Publish only distinct, reviewed work following
 
 ## Credentials
 
-Later setup requires Google Cloud OAuth Desktop client JSON with YouTube Data API enabled, then browser consent for `youtube.upload`. Never request or store Google passwords, 2FA codes, recovery email, or raw access tokens in chat/source. Uploads remain dry-run/private-only until OAuth verification and explicit publish enablement. Existing exposed Telegram credential must be rotated before Telegram integration.
+Later setup requires Google Cloud OAuth Desktop client JSON with YouTube Data API enabled, then browser consent for `youtube.upload`. Never request or store Google passwords, 2FA codes, recovery email, or raw access tokens in chat/source. Real uploads require Saad’s per-job approval and the explicit publish command. Unaudited projects may remain locked private. Existing exposed Telegram credential must be rotated before Telegram integration.

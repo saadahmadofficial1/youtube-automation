@@ -74,7 +74,9 @@ class Pipeline:
 
     def save(self, job: dict) -> None:
         target = self.root / "jobs" / f'{job["id"]}.json'
-        target.write_text(json.dumps(job, ensure_ascii=False, indent=2) + "\n")
+        temporary = target.with_suffix('.json.tmp')
+        temporary.write_text(json.dumps(job, ensure_ascii=False, indent=2) + "\n")
+        temporary.replace(target)
 
     def load(self, job_id: str) -> dict:
         return json.loads((self.root / "jobs" / f"{job_id}.json").read_text())
@@ -183,7 +185,7 @@ class Pipeline:
         out = self.root / "STATUS.md"
         gates = job.get("quality_gates", {})
         schedule = job["schedule"]
-        out.write_text(f"# European Wisdom status\n\n- Job: `{job['id']}`\n- Topic: {job['topic']}\n- State: **{job['status']}**\n- Completed: {', '.join(job['completed'])}\n- Quality: {sum(gates.values())}/{len(gates)} passed\n- Upload: dry-run, private only\n- Editorial niche: approved Spain/France/Germany motivational history\n- Schedule: provisional {schedule['long_video_time']} long / {schedule['short_time']} Short, {schedule['timezone']}\n- Publishing: distinct approved work only; language rotation fallback\n- Review: editorial pending; publication pending\n- Recovery: durable scene manifest and scene-level downstream invalidation enabled\n- Provenance: claim sources, media rights/reality, narration readiness, Short lineage enabled\n- Captions: one-line, word-timed, subject-aware safe placement\n- Visual review: `review/{job['id']}-contact-sheet.html`\n")
+        out.write_text(f"# European Wisdom status\n\n- Job: `{job['id']}`\n- Topic: {job['topic']}\n- State: **{job['status']}**\n- Completed: {', '.join(job['completed'])}\n- Quality: {sum(gates.values())}/{len(gates)} passed\n- Upload: approval-gated publishing available; legacy upload command remains dry-run\n- Editorial niche: approved Spain/France/Germany motivational history\n- Schedule: provisional {schedule['long_video_time']} long / {schedule['short_time']} Short, {schedule['timezone']}\n- Publishing: distinct approved work only; language rotation fallback\n- Review: editorial pending; publication pending\n- Recovery: durable scene manifest and scene-level downstream invalidation enabled\n- Provenance: claim sources, media rights/reality, narration readiness, Short lineage enabled\n- Captions: one-line, word-timed, subject-aware safe placement\n- Visual review: `review/{job['id']}-contact-sheet.html`\n")
 
     def contact_sheet(self, job: dict) -> None:
         review = self.root / "review"
