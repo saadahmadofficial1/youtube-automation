@@ -3,6 +3,7 @@ import base64
 import hashlib
 import os
 import secrets
+import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -100,7 +101,10 @@ def authorize(client_path: Path, token_path: Path, configured_handle: str, timeo
     if launch_browser:
         webbrowser.open(authorization_url, new=1)
     try:
-        server.handle_request()
+        # Browsers can send stray requests (favicon, preconnect) first; wait for the real OAuth reply.
+        deadline = time.monotonic() + timeout_seconds
+        while not (result.get("code") or result.get("error")) and time.monotonic() < deadline:
+            server.handle_request()
     finally:
         server.server_close()
         if handoff_path:
