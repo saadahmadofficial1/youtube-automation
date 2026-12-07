@@ -95,7 +95,7 @@ def main(rebuild: bool = False) -> None:
     srt.write_text("\n\n".join(f"{i}\n{timestamp(item['start'])} --> {timestamp(item['end'])}\n{item['text']}" for i, item in enumerate(captions, 1)) + "\n")
     preview = PILOT / "output" / "balmis-es-master-captioned.mp4"
     style = "FontName=Arial,FontSize=14,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BackColour=&H80000000,BorderStyle=1,Outline=1,Shadow=2,MarginL=70,MarginR=70,MarginV=35,Alignment=2"
-    run("ffmpeg", "-y", "-loglevel", "error", "-i", str(master), "-vf", f"subtitles={srt}:force_style='{style}'", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "copy", str(preview))
+    run("ffmpeg", "-y", "-loglevel", "error", "-i", str(master), "-vf", f"subtitles=filename='{srt}':force_style='{style}'", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "copy", str(preview))
     (PILOT / "output" / "balmis-es-master.vtt").write_text("WEBVTT\n\n" + "\n\n".join(f"{timestamp(item['start']).replace(',', '.')} --> {timestamp(item['end']).replace(',', '.')}\n{item['text']}" for item in captions) + "\n")
     short_indices = (3, 4, 6)
     short_scene_files, short_timeline, short_cursor = [], [], 0.0
@@ -119,7 +119,7 @@ def main(rebuild: bool = False) -> None:
     short_srt.write_text("\n\n".join(f"{i}\n{timestamp(item['start'])} --> {timestamp(item['end'])}\n{item['text']}" for i, item in enumerate(short_captions, 1)) + "\n")
     short_preview = PILOT / "output" / "balmis-es-short-01-captioned.mp4"
     short_style = "FontName=Arial,FontSize=9,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BackColour=&H80000000,BorderStyle=1,Outline=1,Shadow=2,MarginL=48,MarginR=48,MarginV=50,Alignment=2"
-    run("ffmpeg", "-y", "-loglevel", "error", "-i", str(short_raw), "-vf", f"subtitles={short_srt}:force_style='{short_style}'", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "copy", str(short_preview))
+    run("ffmpeg", "-y", "-loglevel", "error", "-i", str(short_raw), "-vf", f"subtitles=filename='{short_srt}':force_style='{short_style}'", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "copy", str(short_preview))
     manifest = {"title": "La expedición que llevó una vacuna viva a través del mundo", "language": "es", "topic": "Expedición Balmis", "duration_seconds": cursor, "status": "editorial_review_required", "upload": {"enabled": False, "privacy": "private", "attempted": False}, "sources": [{"title": "Ministerio de Cultura — Expedición Balmis", "url": "https://www.cultura.gob.es/en/cultura/areas/archivos/mc/centros/cida/4-difusion-cooperacion/4-1-guias-de-lectura/homenaje-personal-sanitario/expedicion-balmis.html"}, {"title": "Biblioteca Nacional de España — prensa de la época", "url": "https://www.bne.es/es/blog/blog-bne/la-expedicion-de-la-vacuna-de-balmis-en-la-prensa-de-la-epoca"}, {"title": "PubMed — first immunization campaign", "url": "https://pubmed.ncbi.nlm.nih.gov/19329842/"}], "timeline": timeline, "shorts": [{"id": "short-01", "duration_seconds": short_cursor, "source_timeline": short_timeline, "status": "visual_review_required", "upload_attempted": False}]}
     (PILOT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print(f"pilot_ready=true duration_seconds={cursor:.1f} upload_attempted=false")

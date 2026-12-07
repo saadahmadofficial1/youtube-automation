@@ -130,7 +130,7 @@ class Uploader:
         actual = videos[0]['status']
         item['actual_status'] = actual
         item['state'] = ('locked_private_unaudited' if actual.get('privacyStatus') == 'private' and
-                         (not item.get('publish_at') or actual.get('publishAt') != item['publish_at']) else
+                         (not item.get('publish_at') or not same_time(actual.get('publishAt'), item['publish_at'])) else
                          'scheduled_private_audit_unconfirmed' if item.get('publish_at') else actual.get('privacyStatus', 'unknown'))
         save()
         if item.get('thumbnail') and not item.get('thumbnail_uploaded'):
@@ -176,6 +176,12 @@ def approval_digest(items):
     import hashlib
     original = [{k: v for k, v in i.items() if k not in PROGRESS_KEYS} for i in items]
     return hashlib.sha256(json.dumps(original, sort_keys=True).encode()).hexdigest()
+
+
+def same_time(a, b):
+    from datetime import datetime
+    parse = lambda v: datetime.fromisoformat(v.replace('Z', '+00:00'))
+    return bool(a and b) and parse(a) == parse(b)
 
 
 def approve(pipeline, job_id):
