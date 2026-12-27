@@ -4,8 +4,6 @@
 
 Motivational, accurate country history focused on Spain, France, and Germany. Every piece teaches one specific historical event, person, place, invention, cultural turning point, myth-vs-fact, or resilience lesson, then closes with a useful modern-life takeaway.
 
-French Short performance of about 1,000 views is a weak positive signal only. It must not drive topic, language, hook, or format overfitting.
-
 ## Evidence and visuals
 
 - Claims require attributable factual sources; uncertainty and disputes must be explicit.
@@ -21,4 +19,4 @@ Localized variants enter backlog. Publish only distinct, reviewed work following
 
 ## Credentials
 
-Later setup requires Google Cloud OAuth Desktop client JSON with YouTube Data API enabled, then browser consent for `youtube.upload`. Never request or store Google passwords, 2FA codes, recovery email, or raw access tokens in chat/source. Real uploads require Saad’s per-job approval and the explicit publish command. Unaudited projects may remain locked private. Existing exposed Telegram credential must be rotated before Telegram integration.
+Later setup requires Google Cloud OAuth Desktop client JSON with YouTube Data API enabled, then browser consent for `youtube.upload`. Never request or store Google passwords, 2FA codes, recovery email, or raw access tokens in chat/source. Real uploads require Saad’s per-job approval and the explicit publish command. Unaudited projects may remain locked private.
